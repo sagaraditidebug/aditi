@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #ffd700;
+    --pink: #ff6fae;
+}
+
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background: radial-gradient(circle at top, #1a0033, #000);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 25px 15px 70px;
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 8px;
+    color: var(--gold);
+}
+
+.subtitle {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.2rem;
+    opacity: 0.95;
+    letter-spacing: 1px;
+}
+
+.clock, .countdown {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: #ffd700;
+}
+
+.typing-box {
+    margin: 25px auto;
+    max-width: 600px;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    min-height: 130px;
+}
+
+button {
+    margin-top: 18px;
+    background: linear-gradient(135deg, var(--gold), var(--pink));
+    color: black;
+    border: none;
+    padding: 14px 32px;
+    font-size: 1.05rem;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+button:hover { transform: scale(1.05); }
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.gallery img {
+    width: 140px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    box-shadow: 0 8px 25px rgba(255,215,0,0.25);
+}
+
+.gallery img:hover { transform: scale(1.05); }
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal img {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(255,215,0,0.4);
+}
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 22px;
+    animation: float 6s linear infinite;
+    opacity: 0.9;
+    z-index: 0;
+}
+
+@keyframes float {
+    from { transform: translateY(0); opacity:1; }
+    to { transform: translateY(-120vh); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+    <h1>✨ Happy New Year, <span id="herName">My Love</span> ✨</h1>
+    <p class="subtitle">A new year, with you, is my favorite dream 💖</p>
+
+    <div class="clock" id="clock"></div>
+    <div class="countdown" id="countdown"></div>
+
+    <button onclick="startMagic()">Start the Magic 💫</button>
+
+    <div class="typing-box" id="typing"></div>
+
+    <h2 style="margin-top:40px;color:var(--gold);">Our Memories 📸</h2>
+    <div class="gallery">
+        <img src="WhatsApp Image 2025-12-30 at 00.52.30 (1).jpeg" onclick="openModal(this.src)">
+        <img src="WhatsApp Image 2025-12-30 at 00.52.30 (2) copy.jpeg" onclick="openModal(this.src)">
+        <img src="WhatsApp Image 2025-12-30 at 00.52.30.jpeg" onclick="openModal(this.src)">
+    </div>
+</div>
+
+<div class="modal" id="modal" onclick="closeModal()">
+    <img id="modalImg">
+</div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const HER_NAME = "My Aditi";
+document.getElementById("herName").innerText = HER_NAME;
+
+/* Typing message */
+const message = 
+`Dear ${HER_NAME},
+
+Happy New Year, my sunshine! 🌟 i know im not starting this year with you but now ending this year with you ❤️ Happy New Year, my sunshine! 🌟 Another year has passed, and I’m so grateful for every moment I spent with you. You make my days brighter and my heart happier. Here’s to more hugs, laughter, adventures, and silly moments together this year. I love you more than words can say!"  but now ending this with you , and I’m so grateful for every moment I spent with you. You make my days brighter and my heart happier.🥰 Here’s to more hugs, laughter, adventures, and silly moments together this year. I love you more than words can say!"
+
+Happy New Year ❤️`;
+
+let i=0;
+function typeText(){if(i<message.length){typing.innerHTML+=message.charAt(i);i++;setTimeout(typeText,40);}}
+
+function startMagic(){music.play(); typeText(); hearts();}
+
+/* Floating hearts */
+function hearts(){
+    setInterval(()=>{
+        const h=document.createElement("div");
+        h.className="heart"; h.innerText="❤️";
+        h.style.left=Math.random()*100+"vw";
+        h.style.animationDuration=(Math.random()*3+4)+"s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),7000);
+    },350);
+}
+
+/* Countdown */
+function updateCountdown(){
+    const now=new Date();
+    const ny=new Date(`January 1, ${now.getFullYear()+1} 00:00:00`);
+    const diff=ny-now;
+    const d=Math.floor(diff/86400000);
+    const h=Math.floor(diff/3600000)%24;
+    const m=Math.floor(diff/60000)%60;
+    const s=Math.floor(diff/1000)%60;
+    countdown.innerText=`${d} Days ${h} Hours ${m} Minutes ${s} Seconds to New Year 🎆`;
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+/* Digital clock */
+function updateClock(){
+    const now=new Date();
+    const hrs=String(now.getHours()).padStart(2,'0');
+    const mins=String(now.getMinutes()).padStart(2,'0');
+    const secs=String(now.getSeconds()).padStart(2,'0');
+    const dateStr=now.toDateString();
+    clock.innerText=`${dateStr} | ${hrs}:${mins}:${secs}`;
+}
+setInterval(updateClock,1000);
+updateClock();
+
+/* Modal */
+function openModal(src){modal.style.display="flex"; modalImg.src=src;}
+function closeModal(){modal.style.display="none";}
+
+/* Fireworks */
+const ctx = fireworks.getContext("2d");
+function resize(){fireworks.width=innerWidth; fireworks.height=innerHeight;}
+resize(); addEventListener("resize",resize);
+let particles=[];
+function firework(){
+    for(let i=0;i<60;i++){particles.push({x:Math.random()*fireworks.width,y:Math.random()*fireworks.height*0.5,vx:(Math.random()-0.5)*6,vy:(Math.random()-0.5)*6,life:70});}
+}
+function animate(){
+    ctx.clearRect(0,0,fireworks.width,fireworks.height);
+    particles.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.life--;ctx.fillStyle="rgba(255,215,0,0.8)"; ctx.fillRect(p.x,p.y,3,3); if(p.life<=0) particles.splice(i,1);});
+    requestAnimationFrame(animate);
+}
+setInterval(firework,1300); animate();
+</script>
+</body>
+</html>
